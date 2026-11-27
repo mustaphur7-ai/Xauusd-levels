@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="description" content="XAUUSD levels and live gold market chart">
+  <title>XAUUSD Levels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><h1>XAUUSD Levels</h1><p>Gold market levels &amp; live price</p></div>
+    <div class="live-quote"><span id="connection-dot" class="dot"></span><strong id="live-price">—</strong><small><span id="price-source">Connecting to Binance…</span> · Updated <time id="price-time">—</time></small></div>
+  </header>
+  <main>
+    <div id="banners" aria-live="polite"></div>
+    <nav class="tabs" aria-label="Views"><button data-tab="dashboard" class="active">Dashboard</button><button data-tab="chart">Chart</button></nav>
+    <section id="dashboard-view" class="view">
+      <div class="info-grid">
+        <article class="panel info"><span>Analysis time</span><strong id="analysis-time">—</strong></article>
+        <article class="panel info"><span>GLD ratio</span><strong id="gld-ratio">—</strong></article>
+        <article class="panel info"><span>Next analysis in</span><strong id="countdown">—</strong><small id="next-run-label">—</small></article>
+      </div>
+      <article id="signal-card" class="panel signal"><div class="section-heading"><h2>Signal</h2><span id="signal-regime" class="muted">—</span></div><div id="signal-content">Waiting for market data.</div></article>
+      <article class="panel"><div class="section-heading"><h2>Levels</h2><small>Live distance from XAUUSD</small></div><div class="table-scroll"><table><thead><tr><th>Level</th><th>Price</th><th>Distance</th><th>Open interest</th></tr></thead><tbody id="levels-table"></tbody></table></div></article>
+      <details class="panel settings-panel"><summary>Alert settings</summary><div id="alert-controls"></div><p class="muted">Alarms only ring while this page is open and the screen is on. Keep the tab open.</p></details>
+      <article class="panel"><div class="section-heading"><h2>Alert log</h2><button id="clear-alerts" class="quiet-button">Clear</button></div><ol id="alert-log" class="alert-log"></ol></article>
+      <footer>Information only, not financial advice. Levels are estimates from delayed GLD options data converted to XAUUSD.</footer>
+    </section>
+    <section id="chart-view" class="view hidden">
+      <div class="chart-toolbar"><button id="indicators-toggle">Indicators</button><div class="timeframes" role="group" aria-label="Chart timeframe"><button data-timeframe="1m">1m</button><button data-timeframe="5m" class="active">5m</button><button data-timeframe="15m">15m</button><button data-timeframe="1h">1h</button><button data-timeframe="4h">4h</button></div><button id="jump-now" class="hidden">Jump to now</button></div>
+      <div id="indicator-list" class="indicator-list hidden"></div>
+      <div class="chart-wrap"><canvas id="price-chart" aria-label="XAUUSD candlestick chart"></canvas><div id="chart-message" class="chart-message">Loading chart data…</div></div>
+      <dialog id="indicator-dialog"><form method="dialog"><h2 id="dialog-title">Indicator settings</h2><div id="dialog-fields"></div><div class="dialog-actions"><button type="button" id="settings-defaults">Defaults</button><button type="button" id="settings-revert">Revert</button><button value="done" class="primary">Done</button></div></form></dialog>
+    </section>
+  </main>
+  <div id="alarm-banner" class="alarm-banner hidden" role="alert"><strong id="alarm-message">Level touched</strong><div><button id="alarm-dismiss">Dismiss</button><button id="alarm-snooze">Snooze 15 min</button></div></div>
+  <script src="chart.js"></script><script src="indicators.js"></script><script src="alerts.js"></script><script src="app.js"></script>
+</body>
+</html>
